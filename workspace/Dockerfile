@@ -64,6 +64,7 @@ RUN OPCACHE_PKG="php${PHP_VERSION}-opcache"; \
         php${PHP_VERSION}-imap \
         php${PHP_VERSION}-soap \
         php${PHP_VERSION}-pgsql \
+        php${PHP_VERSION}-mongodb \
         iputils-ping \
         wget \
         curl \
@@ -170,16 +171,16 @@ RUN sed -i 's/\r//' /root/aliases.sh && \
 # PHP8.4 安裝 2.1.1
 # PHP8.1~8.3 安裝 1.21.5
 ###########################################################################
-RUN pecl channel-update pecl.php.net && \
-    if [ "${PHP_VERSION}" = "8.4" ]; then \
-        MAKE="make -j$(nproc)" pecl install mongodb-2.1.1; \
-    elif [ "${PHP_VERSION}" = "8.5" ]; then \
-        MAKE="make -j$(nproc)" pecl install mongodb; \
-    else \
-        MAKE="make -j$(nproc)" pecl install mongodb-1.21.5; \
-    fi && \
-    echo "extension=mongodb.so" >> /etc/php/${PHP_VERSION}/cli/conf.d/30-mongodb.ini && \
-    rm -rf /tmp/pear
+# RUN pecl channel-update pecl.php.net && \
+#     if [ "${PHP_VERSION}" = "8.4" ]; then \
+#         MAKE="make -j$(nproc)" pecl install mongodb-2.1.1; \
+#     elif [ "${PHP_VERSION}" = "8.5" ]; then \
+#         MAKE="make -j$(nproc)" pecl install mongodb; \
+#     else \
+#         MAKE="make -j$(nproc)" pecl install mongodb-1.21.5; \
+#     fi && \
+#     echo "extension=mongodb.so" >> /etc/php/${PHP_VERSION}/cli/conf.d/30-mongodb.ini && \
+#     rm -rf /tmp/pear
 
 # RUN pecl channel-update pecl.php.net && \
 #     MAKE="make -j$(nproc)" pecl install mongodb-1.21.5 && \
