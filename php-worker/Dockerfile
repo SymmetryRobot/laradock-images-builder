@@ -41,7 +41,8 @@ RUN install-php-extensions \
         opentelemetry \
         rdkafka \
         pdo_pgsql \
-        pgsql
+        pgsql \
+        mongodb
         
 
 ###########################################################################
@@ -50,13 +51,13 @@ RUN install-php-extensions \
 # PHP8.4 安裝 2.1.1
 # PHP8.1~8.3 安裝 1.21.5
 ###########################################################################
-RUN if [ "${PHP_VERSION}" = "8.5" ]; then \
-        install-php-extensions mongodb; \
-    elif [ "${PHP_VERSION}" = "8.4" ]; then \
-        install-php-extensions mongodb-2.1.1; \
-    else \
-        install-php-extensions mongodb-1.21.5; \
-    fi
+# RUN if [ "${PHP_VERSION}" = "8.5" ]; then \
+#         install-php-extensions mongodb; \
+#     elif [ "${PHP_VERSION}" = "8.4" ]; then \
+#         install-php-extensions mongodb-2.1.1; \
+#     else \
+#         install-php-extensions mongodb-1.21.5; \
+#     fi
 
 ###########################################################################
 # 系統依賴（supervisor 等）
