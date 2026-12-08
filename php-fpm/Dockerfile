@@ -36,21 +36,17 @@ RUN install-php-extensions \
 # ext-mongodb
 # PHP8.5 安裝最新版
 # PHP8.4 安裝 2.1.1
-# PHP8.1~8.3 安裝 1.21.5
+# PHP8.3 安裝 1.21.5
 ###########################################################################
 RUN install-php-extensions mongodb;
 
 
 ###########################################################################
-# Xdebug（PHP 8.1 需指定版本）
+# Xdebug
 ###########################################################################
 ARG XDEBUG_PORT=9003
 
-RUN if [ "${PHP_VERSION}" = "8.1" ]; then \
-        install-php-extensions xdebug-3.4.1; \
-    else \
-        install-php-extensions xdebug; \
-    fi
+RUN install-php-extensions xdebug
 
 COPY ./xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 RUN sed -i "s/xdebug.client_port=9000/xdebug.client_port=${XDEBUG_PORT}/" /usr/local/etc/php/conf.d/xdebug.ini

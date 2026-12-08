@@ -169,7 +169,7 @@ RUN sed -i 's/\r//' /root/aliases.sh && \
 # ext-mongodb
 # PHP8.5 安裝最新版
 # PHP8.4 安裝 2.1.1
-# PHP8.1~8.3 安裝 1.21.5
+# PHP8.3 安裝 1.21.5
 ###########################################################################
 # RUN pecl channel-update pecl.php.net && \
 #     if [ "${PHP_VERSION}" = "8.4" ]; then \
@@ -192,11 +192,7 @@ RUN sed -i 's/\r//' /root/aliases.sh && \
 ###########################################################################
 ARG XDEBUG_PORT=9003
 
-RUN if [ "${PHP_VERSION}" = "8.1" ]; then \
-        MAKE="make -j$(nproc)" pecl install xdebug-3.4.1; \
-    else \
-        MAKE="make -j$(nproc)" pecl install xdebug; \
-    fi && \
+RUN MAKE="make -j$(nproc)" pecl install xdebug && \
     echo "zend_extension=xdebug.so" >> /etc/php/${PHP_VERSION}/cli/conf.d/20-xdebug.ini && \
     rm -rf /tmp/pear
 

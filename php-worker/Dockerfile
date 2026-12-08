@@ -49,7 +49,7 @@ RUN install-php-extensions \
 # ext-mongodb
 # PHP8.5 安裝最新版
 # PHP8.4 安裝 2.1.1
-# PHP8.1~8.3 安裝 1.21.5
+# PHP8.3 安裝 1.21.5
 ###########################################################################
 # RUN if [ "${PHP_VERSION}" = "8.5" ]; then \
 #         install-php-extensions mongodb; \

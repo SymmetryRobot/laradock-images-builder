@@ -6,9 +6,9 @@
 
 | 映像檔 | 基底 | 說明 | PHP 版本 |
 |--------|------|------|----------|
-| **laradock-workspace** | Ubuntu 24.04 | 完整開發環境，包含 PHP CLI、Node.js、Composer、Chromium、SSH 等 | 8.1, 8.3, 8.4 |
-| **laradock-php-fpm** | php-fpm (Debian) | PHP-FPM 伺服器，包含完整擴充套件 | 8.1, 8.3, 8.4 |
-| **laradock-php-worker** | php-cli (Alpine) | 透過 Supervisor 管理的背景佇列工作者 | 8.1, 8.3, 8.4 |
+| **laradock-workspace** | Ubuntu 24.04 | 完整開發環境，包含 PHP CLI、Node.js、Composer、Chromium、SSH 等 | 8.3, 8.4, 8.5 |
+| **laradock-php-fpm** | php-fpm (Debian) | PHP-FPM 伺服器，包含完整擴充套件 | 8.3, 8.4, 8.5 |
+| **laradock-php-worker** | php-cli (Alpine) | 透過 Supervisor 管理的背景佇列工作者 | 8.3, 8.4, 8.5 |
 | **laradock-nginx** | nginx (Alpine) | Nginx 網頁伺服器，含 SSL/TLS 與 logrotate | - |
 | **laradock-laravel-echo-server** | Node.js | WebSocket 廣播伺服器 | - |
 
@@ -75,9 +75,7 @@
 ## 特色功能
 
 - **多架構支援**：同時建置 AMD64 與 ARM64（Apple Silicon 相容）
-- **多 PHP 版本**：同時支援 PHP 8.1、8.3、8.4
-- **MongoDB 版本鎖定**：PHP 8.1 相容性固定使用 mongodb 擴充 v1.21.5
-- **Xdebug 支援**：PHP 8.1 使用 3.4.1、其餘使用最新版
+- **多 PHP 版本**：同時支援 PHP 8.3、8.4、8.5
 - **Chromium 整合**：Workspace 映像檔內建 Chromium 瀏覽器
 - **SSL/TLS**：Nginx 支援 TLS 1.2/1.3
 - **Logrotate**：Nginx 自動日誌輪替
