@@ -59,6 +59,7 @@ RUN sed -i "s/xdebug.client_port=9000/xdebug.client_port=${XDEBUG_PORT}/" /usr/l
 # 設定檔
 ###########################################################################
 COPY ./laravel.ini /usr/local/etc/php/conf.d
+COPY ./zz-php2shell.ini /usr/local/etc/php/conf.d/
 COPY ./xlaravel.pool.conf /usr/local/etc/php-fpm.d/
 
 ###########################################################################
@@ -112,6 +113,24 @@ COPY ./imagemagick-policy.xml /tmp/imagemagick-policy.xml
 RUN POLICY_DIR=$(ls -d /etc/ImageMagick* 2>/dev/null | head -1) \
     && if [ -n "$POLICY_DIR" ]; then cp /tmp/imagemagick-policy.xml "$POLICY_DIR/policy.xml"; fi \
     && rm -f /tmp/imagemagick-policy.xml
+
+###########################################################################
+# php2shell (CVE-2026-109618 / CVE-2026-109619) 版本檢查
+# 基礎映像 PHP 版本低於修補版、或為無官方修補的版本（8.1 以下）時建置失敗
+###########################################################################
+RUN php -r ' \
+        $fixed = ["8.2" => "8.2.35", "8.3" => "8.3.36", "8.4" => "8.4.27", "8.5" => "8.5.12"]; \
+        $branch = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; \
+        if (!isset($fixed[$branch])) { \
+            fwrite(STDERR, "ERROR: PHP " . PHP_VERSION . " 無官方 php2shell 修補，不支援建置\n"); \
+            exit(1); \
+        } \
+        if (version_compare(PHP_VERSION, $fixed[$branch], "<")) { \
+            fwrite(STDERR, "ERROR: PHP " . PHP_VERSION . " 受 php2shell 影響，需 >= " . $fixed[$branch] . "\n"); \
+            exit(1); \
+        } \
+        echo "PHP " . PHP_VERSION . " 已含 php2shell 修補\n"; \
+    '
 
 WORKDIR /var/www
 
